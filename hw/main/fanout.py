@@ -10,11 +10,11 @@ pointing away from the middle. Power balls get theirs in every row. No via is on
 import math
 import numpy as np
 import pcbnew
-from placement import LX, LY, FPGA, CORE_AREA
+from placement import LX, LY, FPGA, CORE_AREA, CORE_FINGERS, AREA_5V
 import buses
 from buses import ON_TOP
 
-PLANES = ('GND', '+3V3')
+PLANES = ('GND', '+3V3', '+5V')
 CORE = ('VCC_CORE', 'VCCPLL')
 PIN_VIA = ('C311', 'C312', 'C314', 'C304')                     # capacitors under the transmitter's connector-side supply pins
 VIA, DRILL = 0.5, 0.3
@@ -136,7 +136,7 @@ class Board:
         if min(self.seg_seg(a, b, q, r) for q, r in self.edges) < 0.3 + w / 2:
             return False
         area = min(a[0], b[0]) - 1.2, min(a[1], b[1]) - 1.2, max(a[0], b[0]) + 1.2, max(a[1], b[1]) + 1.2
-        if any(p[2] != net and p[7 if layer == 'F.Cu' else 8] and self.rect_seg(p, a, b) < need for p in self.near[0].get(*area)):
+        if any(p[2] != net and (p[7] or layer != 'F.Cu') and (p[8] or layer != 'B.Cu') and (p[7] and p[8] or layer[0] != 'I') and self.rect_seg(p, a, b) < need for p in self.near[0].get(*area)):
             return False
         if any(n != net and self.seg_pt(v, a, b) < VIA / 2 + need for n, v in self.near[1].get(*area)):
             return False
@@ -152,18 +152,52 @@ class Board:
                 return False
         if any(math.dist(v, q) < (VIA + CLR + gap if n != net else SAME) - 1e-4 for n, q in self.near[1].get(*area)):
             return False
-        if net == '+3V3' and self.in_core(v):                    # its plane is cut away there
+        if not self.placed(net, v):
             return False
         if any(self.seg_pt(v, a, b) < r + 0.35 for a, b in self.edges):
             return False
         return all(n == net or self.seg_pt(v, q, s) >= r + CLR + gap + ww / 2 - 1e-4 for n, l, ww, q, s in self.near[2].get(*area))
 
+    def vias_ok(self, net, c, reach, P):
+        """via_ok() for many points P at once, all within `reach` of c"""
+        area = c[0] - reach - 1.2, c[1] - reach - 1.2, c[0] + reach + 1.2, c[1] + reach + 1.2
+        ok, r = np.ones(len(P), bool), VIA / 2
+        pads = list(self.near[0].get(*area))
+        if pads:
+            A = np.array([p[3:7] for p in pads])
+            need = np.array([r + (0.02 if p[2] == net and p[2] else CLR) for p in pads])
+            d = np.hypot(np.maximum(np.abs(P[:, None, 0] - A[:, 0]) - A[:, 2], 0), np.maximum(np.abs(P[:, None, 1] - A[:, 1]) - A[:, 3], 0))
+            ok &= (d >= need).all(axis=1)
+        vias = list(self.near[1].get(*area))
+        if vias:
+            A, need = np.array([v for _, v in vias]), np.array([VIA + CLR if n != net else SAME for n, _ in vias]) - 1e-4
+            ok &= (np.hypot(P[:, None, 0] - A[:, 0], P[:, None, 1] - A[:, 1]) >= need).all(axis=1)
+        segs = [(a, b, r + CLR + w / 2 - 1e-4) for n, l, w, a, b in self.near[2].get(*area) if n != net] + [(a, b, r + 0.35) for a, b in self.edges]
+        A, D = np.array([a for a, _, _ in segs]), np.array([(b[0] - a[0], b[1] - a[1]) for a, b, _ in segs])
+        Q = P[:, None, :] - A
+        u = np.clip((Q * D).sum(axis=2) / np.maximum((D * D).sum(axis=1), 1e-12), 0, 1)
+        ok &= (np.hypot(Q[..., 0] - u * D[:, 0], Q[..., 1] - u * D[:, 1]) >= np.array([s[2] for s in segs])).all(axis=1)
+        if net not in CORE:
+            for i in np.flatnonzero(ok):
+                ok[i] = self.placed(net, P[i])
+        return ok
+
+    def placed(self, net, v):
+        """may a via of this net be here, as far as the supplies on In3 go"""
+        if net not in CORE and any(x0 < v[0] - LX < x1 and y0 < v[1] - LY < y1 for x0, y0, x1, y1 in CORE_FINGERS):
+            return False                                         # it would cut the finger off
+        if net == '+3V3':
+            return self.inside(CORE_AREA, v) < 0 and self.inside(AREA_5V, v) < 0
+        return net != '+5V' or self.inside(AREA_5V, v) > 0
+
     @classmethod
-    def in_core(cls, v):
-        ring = list(zip(CORE_AREA, CORE_AREA[1:] + CORE_AREA[:1]))
+    def inside(cls, area, v):
+        """1: a via at v is wholly in the area; -1: wholly outside; 0: across its edge"""
+        ring = list(zip(area, area[1:] + area[:1]))
         if min(cls.seg_pt(v, a, b) for a, b in ring) < VIA / 2 + CLR:
-            return True
-        return sum((a[1] > v[1]) != (b[1] > v[1]) and v[0] < a[0] + (v[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]) for a, b in ring) % 2 == 1
+            return 0
+        within = sum((a[1] > v[1]) != (b[1] > v[1]) and v[0] < a[0] + (v[1] - a[1]) * (b[0] - a[0]) / (b[1] - a[1]) for a, b in ring) % 2 == 1
+        return 1 if within else -1
 
     def add(self, net, layer, w, pts, via=None):
         pts = [(round(x, 4), round(y, 4)) for x, y in pts]
@@ -261,19 +295,21 @@ def join(B, p, new=True):
     layer = 'F.Cu' if front else 'B.Cu'
     w = W_FINE if min(hw, hh) < 0.2 else 0.3 if min(hw, hh) < 0.35 else W_PAD
     best = None
+    ways = []
     for k in range(8 if new else 0):
-        ang = k * math.pi / 4
-        ux, uy = round(math.cos(ang), 6), round(math.sin(ang), 6)
-        if min(hw, hh) < 0.2 and (abs(ux) > 0.01) == (hw < hh) and (abs(uy) > 0.01) == (hh < hw):
-            continue                                             # leave a narrow pin along its own axis
-        for step in range(4, 60):
-            d = step * 0.05
-            v = (x + ux * d, y + uy * d)
-            if best and d >= best[0]:
-                break
-            if B.via_ok(net, v, 0.0) and B.track_ok(net, layer, (x, y), v, w):
+        ux, uy = round(math.cos(k * math.pi / 4), 6), round(math.sin(k * math.pi / 4), 6)
+        if min(hw, hh) >= 0.2 or (abs(ux) > 0.01) != (hw < hh) or (abs(uy) > 0.01) != (hh < hw):
+            ways.append((ux, uy))                                # a narrow pin is left along its own axis
+    if ways:
+        spots = [(step * 0.05, k, (x + ux * step * 0.05, y + uy * step * 0.05)) for step in range(4, 60) for k, (ux, uy) in enumerate(ways)]
+        shut = set()                                             # directions in which something is in the way
+        for (d, k, v), good in zip(spots, B.vias_ok(net, (x, y), 3.0, np.array([s[2] for s in spots]))):
+            if not good or k in shut:
+                continue
+            if B.track_ok(net, layer, (x, y), v, w):
                 best = (d, v)
                 break
+            shut.add(k)
     reach = min(best[0], 2.5) if best else 2.5
     for d, v in sorted((math.dist(v, (x, y)), v) for n, v in B.vias if n == net):
         if d >= reach:
@@ -298,6 +334,8 @@ def supplies(B):
     B.add('VCCPLL', 'B.Cu', 0.6, [(gx, gy), (hx, hy)])
     lx = at['L301', '1'][3]                                      # 1.8 V to the three filters, from the side of its regulator
     B.add('+1V8', 'B.Cu', 0.5, [(lx, at['L301', '1'][4]), (lx, LY + 8.0), (lx + 2.1, LY + 10.1), (lx + 2.1, LY + 11.2)])
+    (rx, ry), lx = at['R501', '1'][3:5], at['L500', '2'][3]      # 3.3 V to the feedback divider: only +5 V lies below it
+    B.add('+3V3', 'F.Cu', 0.2, [(rx, ry), (lx + 1.2, ry), (lx, ry + 1.2), at['L500', '2'][3:5]])
     tx, ty = at['TP506', '1'][3:5]
     vx, vy = LX + 54.3, LY + 9.7                                 # via of ball T16
     B.add('VCC_CORE', 'B.Cu', 0.3, [(vx, vy), (vx + ty - vy, ty), (tx, ty)])
@@ -305,6 +343,14 @@ def supplies(B):
         v = (LX + 57.65, fy + s)
         assert B.via_ok('VCC_CORE', v), v
         B.add('VCC_CORE', 'B.Cu', 0.4, [(fx, fy + s), v], via=v)
+    _, _, net, x, y, *_ = at['U8', '11']                         # outwards: its capacitor's via takes the place on the other side
+    B.add(net, 'F.Cu', 0.2, [(x, y), (x, LY + 10.05)], via=(x, LY + 10.05))
+    (x, y), (x3, y3) = at['J3', '2'][3:5], at['J3', '3'][3:5]    # +5 V: two pins side by side
+    B.add('+5V', 'F.Cu', 0.3, [(x, y), (x3, y3)])
+    _, _, net, x, y, *_ = at['U8', '30']                         # CEC: between two supply vias, then down to its pull-ups
+    v, (rx, ry) = (LX + 74.0, y), at['R304', '1'][3:5]
+    B.add(net, 'F.Cu', 0.15, [(x, y), v], via=v)
+    B.add(net, 'B.Cu', 0.15, [v, (v[0], ry - rx + v[0]), (rx, ry), at['R305', '1'][3:5]])
     for pin in ('19', '25', '29', '31'):
         _, _, net, x, y, *_ = at['U8', pin]
         v = (LX + 73.375, y)
@@ -312,12 +358,17 @@ def supplies(B):
         B.add(net, 'F.Cu', 0.2, [(x, y), v], via=v)
 
 
+def memory_pins(B):
+    """the SDRAM's supply pins, before the capacitors below it take the room"""
+    return ['U7.%s(%s)' % (p[1], p[2]) for p in B.pads if p[0] == 'U7' and p[2] in PLANES and not join(B, p)]
+
+
 def pad_vias(B, done):
     """every other surface pad on a plane net; the decoupling first and in the same order as place_caps() did it"""
     left = []
     first = {c: i for i, c in enumerate(targets())}
-    todo = [p for p in B.pads if not (p[7] and p[8]) and p[0] not in FINE + ('U5',) and (p[0], p[1]) not in done and
-            (p[2] in PLANES or p[0] in first and p[2] in CORE or p[0] in PIN_VIA) and not (p[0] == 'U8' and p[1] in ('65', ''))]
+    todo = [p for p in B.pads if not (p[7] and p[8]) and p[0] not in FINE + ('U5', 'U7') and (p[0], p[1]) not in done and
+            (p[2] in PLANES and (p[0], p[1]) not in (('R501', '1'), ('J3', '2')) or p[0] in first and p[2] in CORE or p[0] in PIN_VIA) and not (p[0] == 'U8' and p[1] in ('65', ''))]
     for p in sorted(todo, key=lambda p: (first.get(p[0], 999), p[1] if p[0] in first else '', min(p[5], p[6]))):
         if not join(B, p, p[2] in PLANES):
             left.append('%s.%s(%s)' % (p[0], p[1], p[2]))
@@ -352,7 +403,18 @@ def plan(path):
     done = buffer_vias(B)
     bus(B, path)
     supplies(B)
-    left = pad_vias(B, done)
+    left = memory_pins(B)
+    for w in JOINED['wires']:                                    # the capacitors as place_caps() connected them
+        B.add(*w)
+    for v in JOINED['vias']:
+        B.add_via(*v)
+    at = {(p[0], p[1]): p for p in B.pads}                       # 1.8 V to the capacitor of pin 15: the router shuts it in otherwise
+    (_, _, net, x, y, *_), (cx, cy) = at['C311', '1'], at['C310', '1'][3:5]
+    pts = [(x, y), (x, cy - 0.6), (x - 0.6, cy), (cx, cy)]
+    for a, b in zip(pts, pts[1:]):
+        assert B.track_ok(net, 'B.Cu', a, b, 0.3), ('C310', a, b)
+    B.add(net, 'B.Cu', 0.3, pts)
+    left += pad_vias(B, done | JOINED['pads'])
     print('fanout: %d stubs, %d vias; no room for a via: %s' % (len(B.wires), len(B.vias), ' '.join(left) or 'none'))
     return B.wires, [(n, v, VIA, DRILL) for n, v in B.vias]
 
@@ -365,8 +427,8 @@ def targets():
     vcc = sorted((b for b, p in pd.FPGA_BALLS.items() if p['NAME'] == 'VCC'), key=pd.ball_key)
     vccx = sorted((b for b, p in pd.FPGA_BALLS.items() if p['NAME'] == 'VCCX'), key=pd.ball_key)
     vio = sorted((b for b, p in pd.FPGA_BALLS.items() if p['NAME'].startswith('VCCIO')), key=pd.ball_key)
+    t.update({'C111': ('U5', 'G10'), 'C110': ('U5', 'G10'), 'C113': ('U5', 'K7'), 'C112': ('U5', 'K7')})      # the PLLs first: nearest
     t.update({'C%d' % (101 + i): ('U5', b) for i, b in enumerate(vcc)})
-    t.update({'C111': ('U5', 'G10'), 'C110': ('U5', 'G10'), 'C113': ('U5', 'K7'), 'C112': ('U5', 'K7')})
     t.update({'C%d' % (114 + i): ('U5', b) for i, b in enumerate(vccx + vio)})
     t['R100'] = ('U5', 'L7')
     vdd = sorted(n for n, v in pd.SDRAM_PINS.items() if v in ('VDD', 'VDDQ'))
@@ -381,16 +443,20 @@ def targets():
 SIZE = {'0402': (0.96, 0.31, 0.32), '0603': (1.55, 0.45, 0.5), '0805': (1.9, 0.55, 0.75)}      # pad pitch, half length, half width
 
 
+JOINED = dict(wires=[], vias=[], pads=set())                     # what place_caps() drew
+
+
 def place_caps(path):
     B = Board(path)
     ball_vias(B)
     buffer_vias(B)
     bus(B, path, False)
     supplies(B)
-    wires = B.wires
+    memory_pins(B)
+    wires, base = B.wires, (len(B.wires), len(B.vias))
     keep = [('bus', '', n, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, abs(a[0] - b[0]) / 2 + w / 2, abs(a[1] - b[1]) / 2 + w / 2, False, True)
             for n, l, w, pts in wires if l == 'B.Cu' for a, b in zip(pts, pts[1:])]
-    keep += [p for p in B.pads if p[8]]                           # pads on the underside
+    keep += [p[:5] + (p[5] + 0.25, p[6] + 0.25) + p[7:] if p[0].startswith('TP') else p for p in B.pads if p[8]]      # pads on the underside
     xy = {(p[0], p[1]): (p[3], p[4]) for p in B.pads}
     big = {'C109': '0603', 'C130': '0603', 'C131': '0603', 'C132': '0603', 'C133': '0603', 'C220': '0805', 'C221': '0805'}
     out, far = {}, []
@@ -403,7 +469,7 @@ def place_caps(path):
         gx, gy = (a.ravel() for a in np.meshgrid(np.round((tx + g) * 4) / 4, np.round((ty + g) * 4) / 4, indexing='ij'))
         V = np.array([v for _, v in B.vias if math.dist(v, (tx, ty)) < 13] or [(1e6, 1e6)])
         K = np.array([p[3:7] for p in keep if abs(p[3] - tx) < 14 + p[5] and abs(p[4] - ty) < 14 + p[6]] or [(1e6, 1e6, 0, 0)])
-        spots = []
+        spots, gap = [], 0.4 if ref in big else 0.25
         for rot, ux, uy in ((0, 1, 0), (90, 0, -1), (180, -1, 0), (270, 0, 1)):
             w, h = (hl, hw) if ux else (hw, hl)
             good = np.ones(len(gx), bool)
@@ -412,8 +478,8 @@ def place_caps(path):
                 good &= (qx <= LX + 79) & (qy <= LY + 25.2) & (qy >= LY - 9.4)
                 dx, dy = np.abs(qx[:, None] - V[:, 0]) - w, np.abs(qy[:, None] - V[:, 1]) - h
                 good &= (np.hypot(np.maximum(dx, 0), np.maximum(dy, 0)) >= VIA / 2 + CLR + 0.01).all(axis=1)
-                good &= ((np.abs(qx[:, None] - K[:, 0]) >= K[:, 2] + w + 0.25) |
-                         (np.abs(qy[:, None] - K[:, 1]) >= K[:, 3] + h + 0.25)).all(axis=1)
+                good &= ((np.abs(qx[:, None] - K[:, 0]) >= K[:, 2] + w + gap) |
+                         (np.abs(qy[:, None] - K[:, 1]) >= K[:, 3] + h + gap)).all(axis=1)
             if not good.any():
                 continue
             ax, ay = gx - ux * pitch / 2, gy - uy * pitch / 2
@@ -424,8 +490,11 @@ def place_caps(path):
                               [(ref, '1', net, *a, w, h, False, True), (ref, '2', 'GND', *c, w, h, False, True)]))
         best = None
         for spot in sorted(spots):                               # the nearest one from which both ends can be connected
-            if spot[0] > 7:
+            if spot[0] > 9:
                 break
+            if any(n != q[2] and l == 'B.Cu' and B.rect_seg(q, a, b) < CLR + w / 2 for q in spot[4]         # on a stub drawn for another
+                   for n, l, w, a, b in B.near[2].get(q[3] - 1.2, q[4] - 1.2, q[3] + 1.2, q[4] + 1.2)):
+                continue
             state = len(B.pads), len(B.wires), len(B.vias)
             for q in spot[4]:
                 B.add_pad(q)
@@ -437,8 +506,10 @@ def place_caps(path):
             raise SystemExit('no place for ' + ref)
         d, cx, cy, rot, pp = best
         keep += pp
+        JOINED['pads'].update((q[0], q[1]) for q in pp if q[2] in PLANES or q[2] in CORE and ref not in big)
         if d > 3:
-            far.append('%s %.1f' % (ref, d))
+            far.append('%s %.1f (%s.%s)' % (ref, d, *targets()[ref]))
         out[ref] = (cx, cy, rot, 'B')
+    JOINED['wires'], JOINED['vias'] = B.wires[base[0]:], B.vias[base[1]:]
     print('decoupling: %d parts placed on the underside; further than 3 mm from their pin: %s' % (len(out), ', '.join(far) or 'none'))
     return out

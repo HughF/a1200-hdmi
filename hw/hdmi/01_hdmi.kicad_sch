@@ -5814,7 +5814,7 @@
 		)
 		(uuid "cdc82f39-17cd-5654-a53d-0b774ce1ea26")
 	)
-	(label "HDMI_D2P"
+	(label "HDMI_D2N"
 		(at 234.95 43.18 180)
 		(effects
 			(font
@@ -5822,7 +5822,7 @@
 			)
 			(justify right)
 		)
-		(uuid "202a1a2f-b59c-5ad4-93f7-4744ff0a18ac")
+		(uuid "5b30b763-4cce-5df8-a2ae-c9132a524538")
 	)
 	(wire
 		(pts
@@ -5835,7 +5835,7 @@
 		)
 		(uuid "da7a03c2-2d27-52b3-a712-51a7c6ce79c9")
 	)
-	(label "FFC_TX2P"
+	(label "FFC_TX2N"
 		(at 262.89 43.18 0)
 		(effects
 			(font
@@ -5843,7 +5843,7 @@
 			)
 			(justify left)
 		)
-		(uuid "600073df-c9f7-581c-a9ff-18e86cd1d21b")
+		(uuid "f301dc5f-3e37-5b48-81f9-a2aff1062ca3")
 	)
 	(wire
 		(pts
@@ -5856,7 +5856,7 @@
 		)
 		(uuid "dbc96b9f-b2af-5ebb-aaf5-c60094fbc9df")
 	)
-	(label "FFC_TX2N"
+	(label "FFC_TX2P"
 		(at 262.89 45.72 0)
 		(effects
 			(font
@@ -5864,7 +5864,7 @@
 			)
 			(justify left)
 		)
-		(uuid "7df028f1-8b8c-574b-b083-b5723d63f935")
+		(uuid "64297a87-3744-52a4-8212-82e080b7c087")
 	)
 	(wire
 		(pts
@@ -5877,7 +5877,7 @@
 		)
 		(uuid "032190a9-1aaf-51e0-8b47-1386d0c2bccf")
 	)
-	(label "HDMI_D2N"
+	(label "HDMI_D2P"
 		(at 234.95 45.72 180)
 		(effects
 			(font
@@ -5885,7 +5885,7 @@
 			)
 			(justify right)
 		)
-		(uuid "9a722e28-0ad9-505a-a9e8-7e839a1a5489")
+		(uuid "63f10874-d554-526b-ac2f-af59d39376d5")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6276,7 +6276,7 @@
 		)
 		(uuid "b3019fc4-6e49-505a-84ca-68b9ea870fe6")
 	)
-	(label "HDMI_D1P"
+	(label "HDMI_D1N"
 		(at 290.83 43.18 180)
 		(effects
 			(font
@@ -6284,7 +6284,7 @@
 			)
 			(justify right)
 		)
-		(uuid "06741ba2-bdd7-5907-a914-36a9b39eb5c9")
+		(uuid "07bf266b-88c8-589f-84dc-34b6d3306134")
 	)
 	(wire
 		(pts
@@ -6297,7 +6297,7 @@
 		)
 		(uuid "689d893f-2aeb-53f2-9a7a-1eed26976e0a")
 	)
-	(label "FFC_TX1P"
+	(label "FFC_TX1N"
 		(at 318.77 43.18 0)
 		(effects
 			(font
@@ -6305,7 +6305,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4e42d3f9-3533-5832-bf0c-c79f1a2441e4")
+		(uuid "939c27ee-56eb-5bba-b9d4-9e6167d010b1")
 	)
 	(wire
 		(pts
@@ -6318,7 +6318,7 @@
 		)
 		(uuid "6a81dfe4-e24c-5c25-baed-311f42f67740")
 	)
-	(label "FFC_TX1N"
+	(label "FFC_TX1P"
 		(at 318.77 45.72 0)
 		(effects
 			(font
@@ -6326,7 +6326,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f2f06aed-2a16-59fe-a3cb-62462c25df8b")
+		(uuid "ef7c8dc2-31f4-58c3-a83a-f4c5e064d7fb")
 	)
 	(wire
 		(pts
@@ -6339,7 +6339,7 @@
 		)
 		(uuid "65eee57f-b16f-574f-b954-bea8ccb584f1")
 	)
-	(label "HDMI_D1N"
+	(label "HDMI_D1P"
 		(at 290.83 45.72 180)
 		(effects
 			(font
@@ -6347,7 +6347,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ee1e26b6-ffac-5062-a0b5-5859fe09a250")
+		(uuid "e4d2c986-f116-541a-ae05-a73a96b9b834")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -6738,7 +6738,7 @@
 		)
 		(uuid "26ef9214-b7f3-58e1-a991-3f4dc4e89af9")
 	)
-	(label "HDMI_D0P"
+	(label "HDMI_D0N"
 		(at 346.71 43.18 180)
 		(effects
 			(font
@@ -6746,7 +6746,7 @@
 			)
 			(justify right)
 		)
-		(uuid "38a35994-600f-5121-b064-a5e8bda0defa")
+		(uuid "0929a825-ea31-579a-a644-f41f47a83968")
 	)
 	(wire
 		(pts
@@ -6759,7 +6759,7 @@
 		)
 		(uuid "d424bc46-1608-59ea-a818-497de86356ad")
 	)
-	(label "FFC_TX0P"
+	(label "FFC_TX0N"
 		(at 374.65 43.18 0)
 		(effects
 			(font
@@ -6767,7 +6767,7 @@
 			)
 			(justify left)
 		)
-		(uuid "d39d802e-194b-5668-b031-952d369a75b0")
+		(uuid "d006e9ab-aae3-5600-ba9f-a8ebb8f6d351")
 	)
 	(wire
 		(pts
@@ -6780,7 +6780,7 @@
 		)
 		(uuid "552e4490-b24f-562f-aad5-0aa77496b248")
 	)
-	(label "FFC_TX0N"
+	(label "FFC_TX0P"
 		(at 374.65 45.72 0)
 		(effects
 			(font
@@ -6788,7 +6788,7 @@
 			)
 			(justify left)
 		)
-		(uuid "8905f768-e3c1-5dc4-ad9e-9183a98be9fa")
+		(uuid "3204c3e8-923f-5e5f-a3e8-a47cab96a5e4")
 	)
 	(wire
 		(pts
@@ -6801,7 +6801,7 @@
 		)
 		(uuid "21646fbd-fdd9-5fa8-8483-f73e56e2b462")
 	)
-	(label "HDMI_D0N"
+	(label "HDMI_D0P"
 		(at 346.71 45.72 180)
 		(effects
 			(font
@@ -6809,7 +6809,7 @@
 			)
 			(justify right)
 		)
-		(uuid "eb2ac92c-e252-5345-ad3a-9fc89958e5e6")
+		(uuid "333fa8dd-d792-5c4e-a9d5-c53a75be2fdd")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -7200,7 +7200,7 @@
 		)
 		(uuid "e01dea1f-9a97-50c1-9f11-ec5eba0d9c95")
 	)
-	(label "HDMI_CKP"
+	(label "HDMI_CKN"
 		(at 33.02 137.16 180)
 		(effects
 			(font
@@ -7208,7 +7208,7 @@
 			)
 			(justify right)
 		)
-		(uuid "ca7b469e-2981-5220-b894-676a392ba012")
+		(uuid "ded8a3b8-88c7-528f-9851-138a4f4162cd")
 	)
 	(wire
 		(pts
@@ -7221,7 +7221,7 @@
 		)
 		(uuid "b52030d5-2755-5f37-acf6-6fb8baa3cb47")
 	)
-	(label "FFC_TXCP"
+	(label "FFC_TXCN"
 		(at 60.96 137.16 0)
 		(effects
 			(font
@@ -7229,7 +7229,7 @@
 			)
 			(justify left)
 		)
-		(uuid "75406799-2f73-5ac5-95b5-a5d2ea739e68")
+		(uuid "ee72786a-7a78-5c90-8bb7-788e7ae796b7")
 	)
 	(wire
 		(pts
@@ -7242,7 +7242,7 @@
 		)
 		(uuid "b3d26c48-900e-5ddb-950a-9faba1f10a7f")
 	)
-	(label "FFC_TXCN"
+	(label "FFC_TXCP"
 		(at 60.96 139.7 0)
 		(effects
 			(font
@@ -7250,7 +7250,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9e18185a-40b9-5a10-aa3f-db7adc9c6b71")
+		(uuid "e359cef4-9ee5-5be3-b932-41ff787d0a65")
 	)
 	(wire
 		(pts
@@ -7263,7 +7263,7 @@
 		)
 		(uuid "3944072a-05ed-5434-9efd-8cee764094c7")
 	)
-	(label "HDMI_CKN"
+	(label "HDMI_CKP"
 		(at 33.02 139.7 180)
 		(effects
 			(font
@@ -7271,7 +7271,7 @@
 			)
 			(justify right)
 		)
-		(uuid "70624e26-0085-5844-ab31-e70956d23ea8")
+		(uuid "deb4fbd9-a358-5f0c-b4d9-39f9afdcc4c6")
 	)
 	(symbol
 		(lib_id "hdmi:FFC24_HDMI")

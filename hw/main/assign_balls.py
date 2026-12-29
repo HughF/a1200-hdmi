@@ -14,10 +14,11 @@ sys.path.insert(0, os.environ.get('PCBTOOLS', os.path.join(HERE, '..', '..', '..
 import pcbnew
 import partdata
 import balls
-from buses import SLOTS, BLUE
+from buses import SLOTS
 from placement import LX, LY, FPGA
 
 ROWS = 'ABCDEFGHJKLMNPRT'
+KEEP = ('C7', 'D7', 'E7')                # their vias would cut the core supply off from ball G7 (placement.CORE_FINGERS)
 
 
 def ball_xy(b):
@@ -76,8 +77,6 @@ def main():
     want = {}                                                    # net -> (x, y, layer)
     w, n, e, s = FPGA[0] - 7.5, FPGA[1] - 7.5, FPGA[0] + 7.5, FPGA[1] + 7.5
     fixed = dict(balls.FIXED, **SLOTS)                           # buses.py has the bundled signals
-    for k, net in enumerate(BLUE):                               # they arrive from the left on the underside
-        want[net] = (w, -3.4 + 0.5 * k, 'B')
     for net in balls.NETS:
         if net in want or net in fixed:
             continue
@@ -91,7 +90,7 @@ def main():
         else:
             want[net] = (e, s, 'B')
     nets = list(want)
-    free = [k for k, p in balls.B.items() if p['TYPE'] == 'I/O' and p.get('CFG') not in partdata.CFG_PINS and k not in fixed.values()]
+    free = [k for k, p in balls.B.items() if p['TYPE'] == 'I/O' and p.get('CFG') not in partdata.CFG_PINS and k not in fixed.values() and k not in KEEP]
     cost = []
     for net in nets:
         x, y, layer = want[net]

@@ -46,7 +46,7 @@ for i, (tx, name, hp, hn, fp_, fn) in enumerate(pairs):
     put(SH, 0, 0, res('R%d' % (1 + 2 * i), '0', hp, fp_, 'TMDS %s+ link (replace by choke L%d: remove R%d and R%d)' % (name, i + 1, 1 + 2 * i, 2 + 2 * i)))
     put(SH, 0, 0, res('R%d' % (2 + 2 * i), '0', hn, fn, 'TMDS %s- link' % name))
     put(SH, 0, 0, Part('L%d' % (i + 1), 'hdmi:CMC_DLW21S', 'DLW21SN900SQ2L', 'hdmi:CMC_Murata_DLW21S_2.0x1.2mm', {
-        1: hp, 2: fp_, 4: hn, 3: fn}, dnp=True, fields=dict(
+        1: hn, 2: fn, 4: hp, 3: fp_}, dnp=True, fields=dict(
         MPN('Murata', 'DLW21SN900SQ2L'), LCSC='C97856',
         Description='Optional common-mode choke for TMDS %s, 90 ohm @ 100 MHz 330 mA 0805 (LCSC C97856), not fitted: the 0 ohm links R%d/R%d '
                     'carry the pair; to use the choke remove those two links and fit this part' % (name, 1 + 2 * i, 2 + 2 * i))))

@@ -1,0 +1,4 @@
+Designator,Value,Footprint,LCSC,MPN
+J2,JTAG,PinHeader_2x05_P2.54mm_Vertical,C492422,PZ254V-12-10P
+J4,AUX_5V,PinHeader_1x02_P2.54mm_Vertical,C42431798,PH2.54-1X2P-H25
+J5,AUDIO_IN,PinHeader_1x03_P2.54mm_Vertical,C2937625,PZ254V-11-03P

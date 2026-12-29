@@ -145,15 +145,15 @@ def run(path):
     for i, (hp, hn, fp_, fn) in enumerate((('HDMI_D2P', 'HDMI_D2N', 'FFC_TX2P', 'FFC_TX2N'), ('HDMI_D1P', 'HDMI_D1N', 'FFC_TX1P', 'FFC_TX1N'),
                                            ('HDMI_D0P', 'HDMI_D0N', 'FFC_TX0P', 'FFC_TX0N'), ('HDMI_CKP', 'HDMI_CKN', 'FFC_TXCP', 'FFC_TXCN'))):
         L = 'L%d' % (i + 1)
-        # winding 1-2 carries the + line, winding 4-3 the - line; the two links in parallel carry the same nets
-        if (net(L, 1), net(L, 2), net(L, 4), net(L, 3)) != (hp, fp_, hn, fn) or not nl.comp[L]['dnp']:
+        # winding 1-2 carries the - line, winding 4-3 the + line (as the pairs lie on the board); the two links in parallel carry the same nets
+        if (net(L, 1), net(L, 2), net(L, 4), net(L, 3)) != (hn, fn, hp, fp_) or not nl.comp[L]['dnp']:
             bad.append(L)
         if nl.between(hp, fp_) != sorted(['R%d' % (1 + 2 * i), L if False else 'R%d' % (1 + 2 * i)])[:1] and 'R%d' % (1 + 2 * i) not in nl.between(hp, fp_):
             bad.append('R%d' % (1 + 2 * i))
         if 'R%d' % (2 + 2 * i) not in nl.between(hn, fn):
             bad.append('R%d' % (2 + 2 * i))
     check('L1', not bad and all(nl.value('R%d' % k) == '0' and not nl.comp['R%d' % k]['dnp'] for k in range(1, 9)),
-          'L1-L4 (not fitted) sit on the same 8 nets as the 8 fitted 0 ohm links R1-R8: + line through winding 1-2, - line through winding 4-3, no crossing', 'wrong: %s' % bad)
+          'L1-L4 (not fitted) sit on the same 8 nets as the 8 fitted 0 ohm links R1-R8: - line through winding 1-2, + line through winding 4-3, no crossing', 'wrong: %s' % bad)
 
     # ------------------------------------------------------------------ J2
     print('\nJ2 FFC connector  (ffc.py, HDMI-board side)')

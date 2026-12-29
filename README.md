@@ -18,7 +18,7 @@ Status: design work only. Nothing has been built or run on hardware.
 | `sim/` | One test suite per `rtl` folder, plus `top` (picture path end to end) and `sys` (whole system) |
 | `fpga/gowin/` | Gowin GW2A-LV18PG256 top level, constraints and build script |
 | `hw/clip/` | Stage 0 clip breakout board: schematic, layout and fabrication files. Not ordered yet |
-| `hw/main/`, `hw/hdmi/` | Revision A main board (schematic done, layout in progress) and HDMI socket board (schematic only) |
+| `hw/main/`, `hw/hdmi/` | Revision A main board (6 layers) and HDMI socket board (4 layers): schematic, layout and fabrication files. Not ordered yet |
 
 ## Running the checks
 

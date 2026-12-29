@@ -168,8 +168,10 @@ to the centre of Lisa with the rear of the case up: 19 mm to the left, 80 mm to
 the right, 27 mm to the rear and 26 mm to the front, with the part beyond 25 mm
 right limited to 10 mm rear. That is about the same area as the 60 x 60 mm first
 assumed. The FFC connector goes at the right-hand end, nearest the HDMI opening.
-The 1.0 mm BGA fans out with ordinary dog-bone vias (no via-in-pad); 4 layers
-looks possible and 6 is the fallback, to be settled at layout. Lisa socket on
+The 1.0 mm BGA fans out with ordinary dog-bone vias (no via-in-pad); the
+board has 6 layers: signal, GND, signal, supplies (+3V3 with areas of 1.0 V and
++5 V), GND, signal. Four were tried at layout: about half of the nets left to the
+router could not be finished without cutting up the planes. Lisa socket on
 the underside, the four buffers above it on top. Decoupling for the FPGA, SDRAM
 and HDMI transmitter is on the underside, everything else on top. Both sides
 assembled by JLC.
@@ -270,7 +272,9 @@ without reading the checks again. Decisions made at layout (by Claude):
 **Stage 1 — revision A main board + HDMI board.** *Status 2026-12-23:* both
 schematics are captured by script in `hw/main/` and `hw/hdmi/` (`make check` in
 each); decisions, sums and unverified items are in docs/SCHEMATIC_NOTES.md. The
-gateware builds with the real pin locations and meets timing. No layout yet.
+gateware builds with the real pin locations and meets timing. *2026-12-29:* both
+boards are laid out and pass the design rule check (`make layout`, `make drc` and
+`make fab` in each directory). Nothing has been ordered.
  Bring-up order: rails, FPGA
 configuration over JTAG, ADV7513 test pattern, capture to frame store, 576p output,
 frame lock, scaling modes, audio.

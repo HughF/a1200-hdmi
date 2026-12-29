@@ -71,3 +71,5 @@ pdf: | $(BUILD)
 
 clean:
 	rm -rf $(BUILD)
+
+include layout.mk

@@ -1,0 +1,4 @@
+Designator,Package,KiCad rotation,JLC rotation,Correction,Why
+J1,HDMI_A_Amphenol_10029449-x01xLF_Horizontal,0,0,,no correction known: confirm pin 1 / polarity / orientation
+J2,Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal,90,90,,no correction known: confirm pin 1 / polarity / orientation
+U1,TSSOP-24_4.4x7.8mm_P0.65mm,-90,180,270,correction applied (rotation db or family rule): confirm pin 1

@@ -8,6 +8,8 @@
       right, (3) bottom right, (4) bottom left; windings 1-2 and 4-3). Seen from the other side the drawing is
       mirrored, which keeps both windings in their rows, and the part has no polarity, so the numbering is valid on the
       PCB top view either way.
+      No paste, silkscreen or courtyard: the choke is not fitted, and the two 0402 links that are fitted instead sit on
+      the same pads. Fit it by hand after taking the links off.
 """
 import os
 import uuid
@@ -36,16 +38,8 @@ def cmc():
     for i in range(4):
         out.append('\t(fp_line (start %.3f %.3f) (end %.3f %.3f) (stroke (width 0.1) (type solid)) (layer "F.Fab") (uuid "%s"))'
                    % (pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], U('fab', i)))
-    out.append('\t(fp_line (start -0.4 -0.75) (end 0.4 -0.75) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "%s"))' % U('s1'))
-    out.append('\t(fp_line (start -0.4 0.75) (end 0.4 0.75) (stroke (width 0.12) (type solid)) (layer "F.SilkS") (uuid "%s"))' % U('s2'))
-    out.append('\t(fp_circle (center -1.75 -0.75) (end -1.65 -0.75) (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS") (uuid "%s"))' % U('p1'))
-    cx, cy = 1.55, 0.85
-    cp = [(-cx, -cy), (cx, -cy), (cx, cy), (-cx, cy), (-cx, -cy)]
-    for i in range(4):
-        out.append('\t(fp_line (start %.3f %.3f) (end %.3f %.3f) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (uuid "%s"))'
-                   % (cp[i][0], cp[i][1], cp[i + 1][0], cp[i + 1][1], U('crt', i)))
     for num, x, y in ((1, -px, -py), (2, px, -py), (3, px, py), (4, -px, py)):
-        out.append('\t(pad "%d" smd rect (at %.3f %.3f) (size %.2f %.2f) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "%s"))'
+        out.append('\t(pad "%d" smd rect (at %.3f %.3f) (size %.2f %.2f) (layers "F.Cu" "F.Mask") (uuid "%s"))'
                    % (num, x, y, pw, ph, U('pad', num)))
     out.append(')')
     return name, '\n'.join(out) + '\n'

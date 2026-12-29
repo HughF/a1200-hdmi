@@ -11,7 +11,7 @@
 #   make pdf         - schematic PDF
 #   make check       - everything above
 #
-# Outputs go to build/ (gitignored). No PCB layout in this directory yet.
+# Outputs go to build/ (gitignored). Board layout targets: see layout.mk.
 
 KICAD_CLI ?= kicad-cli
 PROJECT   := hdmi
@@ -63,3 +63,5 @@ pdf: | $(BUILD)
 
 clean:
 	rm -rf $(BUILD)
+
+include layout.mk

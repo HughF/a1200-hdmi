@@ -35,5 +35,5 @@ CAP = {
 L_2U2 = ('cjiang (Changjiang Microelectronics Tech)', 'FNR4020S2R2MT', 'C167825', 'Inductor_SMD:L_Changjiang_FNR4020S', '2.2 uH 2.8 A (Irms) 3.7 A 52 mohm shielded')
 L_10U = ('Sunlord', 'MPH160809S100MT', 'C6807729', L0603, '10 uH 500 mA 360 mohm shielded')
 FB_220 = ('Sunlord', 'UPZ2012U221-3R0TF', 'C56066', L0805, '220 ohm @ 100 MHz 3 A 40 mohm')
-LED = {'green': ('Lite-On', 'LTST-C190KGKT', 'C125094'), 'yellow': ('Lite-On', 'LTST-C190KSKT', 'C125095'),
+LED = {'green': ('Lite-On', 'LTST-C191KGKT', 'C125098'), 'yellow': ('Lite-On', 'LTST-C190KSKT', 'C125095'),
        'red': ('Lite-On', 'LTST-C190KRKT', 'C94869')}

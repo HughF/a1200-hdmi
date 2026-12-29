@@ -7,7 +7,7 @@ script; nothing has been powered.
 "Decided by the capture agent" marks an engineering choice that the plan or the data
 sheet did not fix. The owner can overrule any of them.
 
-**Changed at layout, 2026-12-28.** Where the text below differs, this list is right:
+**Changed at layout, 2026-12-28 and 29.** Where the text below differs, this list is right:
 
 - 33 ohm resistors are 15 four-way arrays (RN1 to RN15), not 64 single ones. The nine spare buffer channels, their
   pull-downs and test pads are gone: spare inputs go to GND, spare outputs are open. The main board has 210 parts.
@@ -15,9 +15,16 @@ sheet did not fix. The owner can overrule any of them.
   `hw/main/assign_balls.py` (the rest, by distance), not from the bank plan in section 4. All banks run at 3.3 V, so
   any I/O ball will do. The four clock inputs and the configuration balls have not moved. 156 signals: 152 ports,
   `CLK_AUX`, `ZD`, `CAS_`, `RST_`. The current list is `hw/main/ball_table.py`.
-- Gowin build with these balls: no negative slack; clk_mem 114.3 MHz against 113.5 needed (thin: the SDRAM controller
-  needs its pipeline stage), clk_pix 223 against 148.5.
+- Gowin build with these balls: no negative slack; clk_mem 130 MHz against 113.5 needed, clk_pix 225 against 148.5.
+- The main board has 6 layers: signal, GND, signal, supplies (+3V3 with areas of 1.0 V and +5 V), GND, signal.
+- The 5 V stubs from Lisa to the buffers are under 17 mm, RST_ about 22 mm (U4 cannot be nearer).
+- Decoupling is on the underside, up to 9 mm from the ball where buses pass under the FPGA (`fanout.py` prints the list).
 - The FFC pin order is reversed on both boards.
+- HDMI board: 31 x 26.5 mm, 4 layers (signals, GND, GND, slow signals with GND). The four TMDS pairs run from the FFC
+  connector through the links and the pads of U1 to the socket with no vias, 0.25 mm wide and 0.2 mm apart (about
+  98 ohm by calculation on JLC's 7628 stack, not measured). `hw/hdmi/pairs.py` draws them.
+- HDMI board: links R1-R8 sit on the inner ends of the choke pads L1-L4, so either can be fitted. The choke footprint
+  has no paste, silkscreen or courtyard for that reason.
 
 ## 1. What was made
 
@@ -508,7 +515,7 @@ Also settled: 2N7002 pins 1/2/3 = G/S/D (Nexperia and Microchip data sheets agre
 
 ## 11. Not done
 
-- No PCB layout, placement or routing, for either board.
+- (Done since, see the top of this file: layout of both boards.)
 - No hardware test, no bench measurement, no power-up.
 - No simulation was run (RTL is another agent's work in `rtl/ctrl` and `sim/ctrl`; I did not
   touch it).

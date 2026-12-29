@@ -23,6 +23,8 @@ route:
 	./krt_route.sh $(BUILD)/placed.kicad_pcb $(BUILD)/krt_routed.kicad_pcb
 
 silk:
+	cp clip.kicad_pro $(BUILD)/krt_routed.kicad_pro      # without it the planes are filled at KiCad's default clearance
+	cp clip.kicad_pro $(BUILD)/refs.kicad_pro
 	python3 $(PCBTOOLS)/silk_refs.py $(BUILD)/krt_routed.kicad_pcb $(BUILD)/refs.kicad_pcb labels.json $(Q)
 	python3 silk.py $(BUILD)/refs.kicad_pcb clip.kicad_pcb $(Q)
 
@@ -33,6 +35,8 @@ layout: place
 
 drc: | $(BUILD)
 	@python3 $(PCBTOOLS)/grade.py $(CURDIR)/clip.kicad_pcb --parity --json $(BUILD)/drc.json $(Q)
+	@$(KICAD_CLI) pcb drc --severity-all --format json -o $(BUILD)/drc_saved.json clip.kicad_pcb >/dev/null
+	@python3 -c "import json,sys; n=len(json.load(open('$(BUILD)/drc_saved.json'))['unconnected_items']); print('planes as saved: %d open connections' % n); sys.exit(n>0)"
 	@python3 $(PCBTOOLS)/straighten.py --check clip.kicad_pcb 0.15 2>/dev/null
 	@python3 tools/check_lengths.py clip.kicad_pcb 2>/dev/null
 

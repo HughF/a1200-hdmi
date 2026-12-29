@@ -9322,7 +9322,7 @@
 				)
 			)
 		)
-		(property "Description" "+3V3 power LED, green LED (LCSC C125094)"
+		(property "Description" "+3V3 power LED, green LED (LCSC C125098)"
 			(at 24.13 57.15 0)
 			(hide yes)
 			(effects
@@ -9340,7 +9340,7 @@
 				)
 			)
 		)
-		(property "MPN" "LTST-C190KGKT"
+		(property "MPN" "LTST-C191KGKT"
 			(at 24.13 57.15 0)
 			(hide yes)
 			(effects
@@ -9349,7 +9349,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C125094"
+		(property "LCSC" "C125098"
 			(at 24.13 57.15 0)
 			(hide yes)
 			(effects
@@ -9667,7 +9667,7 @@
 				)
 			)
 		)
-		(property "Description" "LED0: HDMI chips programmed and SDRAM up, green LED (LCSC C125094)"
+		(property "Description" "LED0: HDMI chips programmed and SDRAM up, green LED (LCSC C125098)"
 			(at 33.02 54.61 0)
 			(hide yes)
 			(effects
@@ -9685,7 +9685,7 @@
 				)
 			)
 		)
-		(property "MPN" "LTST-C190KGKT"
+		(property "MPN" "LTST-C191KGKT"
 			(at 33.02 54.61 0)
 			(hide yes)
 			(effects
@@ -9694,7 +9694,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C125094"
+		(property "LCSC" "C125098"
 			(at 33.02 54.61 0)
 			(hide yes)
 			(effects
@@ -10012,7 +10012,7 @@
 				)
 			)
 		)
-		(property "Description" "LED1: Amiga sync found, green LED (LCSC C125094)"
+		(property "Description" "LED1: Amiga sync found, green LED (LCSC C125098)"
 			(at 43.18 54.61 0)
 			(hide yes)
 			(effects
@@ -10030,7 +10030,7 @@
 				)
 			)
 		)
-		(property "MPN" "LTST-C190KGKT"
+		(property "MPN" "LTST-C191KGKT"
 			(at 43.18 54.61 0)
 			(hide yes)
 			(effects
@@ -10039,7 +10039,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C125094"
+		(property "LCSC" "C125098"
 			(at 43.18 54.61 0)
 			(hide yes)
 			(effects
@@ -10357,7 +10357,7 @@
 				)
 			)
 		)
-		(property "Description" "LED2: frame lock, green LED (LCSC C125094)"
+		(property "Description" "LED2: frame lock, green LED (LCSC C125098)"
 			(at 53.34 54.61 0)
 			(hide yes)
 			(effects
@@ -10375,7 +10375,7 @@
 				)
 			)
 		)
-		(property "MPN" "LTST-C190KGKT"
+		(property "MPN" "LTST-C191KGKT"
 			(at 53.34 54.61 0)
 			(hide yes)
 			(effects
@@ -10384,7 +10384,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C125094"
+		(property "LCSC" "C125098"
 			(at 53.34 54.61 0)
 			(hide yes)
 			(effects
