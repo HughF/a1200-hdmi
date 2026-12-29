@@ -1,0 +1,22 @@
+Designator,Package,KiCad rotation,JLC rotation,Correction,Why
+D1,LED_0603_1608Metric,0,0,,no correction known: confirm pin 1 / polarity / orientation
+RN1,R_Array_Convex_4x0402,90,90,,no correction known: confirm pin 1 / polarity / orientation
+RN2,R_Array_Convex_4x0402,90,90,,no correction known: confirm pin 1 / polarity / orientation
+RN3,R_Array_Convex_4x0402,90,90,,no correction known: confirm pin 1 / polarity / orientation
+RN4,R_Array_Convex_4x0402,90,90,,no correction known: confirm pin 1 / polarity / orientation
+RN5,R_Array_Convex_4x0402,-90,270,,no correction known: confirm pin 1 / polarity / orientation
+RN6,R_Array_Convex_4x0402,-90,270,,no correction known: confirm pin 1 / polarity / orientation
+RN7,R_Array_Convex_4x0402,-90,270,,no correction known: confirm pin 1 / polarity / orientation
+RN8,R_Array_Convex_4x0402,-90,270,,no correction known: confirm pin 1 / polarity / orientation
+RN9,R_Array_Convex_4x0402,0,0,,no correction known: confirm pin 1 / polarity / orientation
+RN10,R_Array_Convex_4x0402,0,0,,no correction known: confirm pin 1 / polarity / orientation
+RN11,R_Array_Convex_4x0402,0,0,,no correction known: confirm pin 1 / polarity / orientation
+RN12,R_Array_Convex_4x0402,0,0,,no correction known: confirm pin 1 / polarity / orientation
+RN13,R_Array_Convex_4x0402,0,0,,no correction known: confirm pin 1 / polarity / orientation
+RN14,R_Array_Convex_4x0402,0,0,,no correction known: confirm pin 1 / polarity / orientation
+RN15,R_Array_Convex_4x0402,0,0,,no correction known: confirm pin 1 / polarity / orientation
+U1,TSSOP-48_6.1x12.5mm_P0.5mm,-90,180,270,correction applied (rotation db or family rule): confirm pin 1
+U2,TSSOP-48_6.1x12.5mm_P0.5mm,90,0,270,correction applied (rotation db or family rule): confirm pin 1
+U3,TSSOP-48_6.1x12.5mm_P0.5mm,180,90,270,correction applied (rotation db or family rule): confirm pin 1
+U4,TSSOP-48_6.1x12.5mm_P0.5mm,180,90,270,correction applied (rotation db or family rule): confirm pin 1
+U5,SOT-23-5,180,90,-90,correction applied (rotation db or family rule): confirm pin 1

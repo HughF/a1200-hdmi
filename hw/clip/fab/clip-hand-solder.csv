@@ -1,0 +1,4 @@
+Designator,Value,Footprint,LCSC,MPN
+J2,VIDEO,PinHeader_2x20_P2.54mm_Vertical,C42431816,PZ2.54-2X20P-H25
+J3,BUS,PinHeader_2x20_P2.54mm_Vertical,C42431816,PZ2.54-2X20P-H25
+J4,AUX_5V,PinHeader_1x02_P2.54mm_Vertical,C42431798,PH2.54-1X2P-H25

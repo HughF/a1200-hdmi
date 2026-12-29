@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "hdmi")(type "KiCad")(uri "${KIPRJMOD}/lib/hdmi.pretty")(options "")(descr "HDMI board footprints (gen_footprints.py): Murata DLW21S common-mode choke"))
+)

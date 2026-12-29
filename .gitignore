@@ -1,0 +1,14 @@
+build/
+__pycache__/
+*.pyc
+*.log
+*.rpt.html
+# KiCad's own state and backups
+*.kicad_prl
+*-backups/
+~*.lck
+fp-info-cache
+# manufacturers' documents: not ours to redistribute, see docs/refs/README.md
+docs/refs/**/*.pdf
+docs/refs/**/*.txt
+*.time

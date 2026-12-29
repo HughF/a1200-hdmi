@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "clip")(type "KiCad")(uri "${KIPRJMOD}/lib/clip.pretty")(options "")(descr "Stage-0 clip breakout footprints (gen_footprints.py): inverted PLCC-84 socket, back layer only"))
+)

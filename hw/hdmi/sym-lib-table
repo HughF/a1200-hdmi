@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "hdmi")(type "KiCad")(uri "${KIPRJMOD}/lib/hdmi.kicad_sym")(options "")(descr "HDMI board symbols (gen_symbols.py)"))
+)
