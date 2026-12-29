@@ -3,7 +3,36 @@
 A board that clips over the Lisa chip inside an Amiga 1200, captures the digital
 video and the chip-bus traffic, and puts out HDMI picture and sound.
 
-Status: design work only. Nothing has been built or run on hardware.
+Status: design work only. Nothing has been built or run on hardware. The pictures below are
+computer renders of the finished layouts, not photographs.
+
+## The boards
+
+Click a picture to see it full size. The 3D model links open in GitHub's viewer, where you can turn the board round.
+
+### Main board
+
+![Main board, top: buffers, FPGA, frame memory and HDMI transmitter](docs/images/main-top.png)
+
+The main board clips over Lisa. It carries the FPGA, the frame memory and the HDMI transmitter: 99 x 53 mm, 6 layers.
+[3D model](docs/models/main.stl)
+
+| Underside, with the socket that grips Lisa | HDMI socket board |
+|---|---|
+| ![Main board, underside](docs/images/main-bottom.png) | ![HDMI socket board](docs/images/hdmi-top.png) |
+
+### HDMI socket board
+
+This small board puts the HDMI socket at the rear of the Amiga, and a flat cable joins it to the main board:
+31 x 26.5 mm, 4 layers. [Underside](docs/images/hdmi-bottom.png), [3D model](docs/models/hdmi.stl)
+
+### Clip test board
+
+![Clip test board, top: buffers and two 40-way headers](docs/images/clip-top.png)
+
+This one is to be built first. It has the same outline and Lisa socket as the main board, but only buffers and two 40-way
+headers, to prove the fit and the signals before the main board is ordered: 4 layers.
+[Underside](docs/images/clip-bottom.png), [3D model](docs/models/clip.stl)
 
 ## Where things are
 
@@ -17,6 +46,7 @@ Status: design work only. Nothing has been built or run on hardware.
 | `rtl/` | Verilog: `snoop` (bus, sync, Paula audio), `video` (capture, frame store), `out` (scaler), `cfg` (settings from the Amiga), `ctrl` (I2C set-up, frame lock), `top` |
 | `sim/` | One test suite per `rtl` folder, plus `top` (picture path end to end) and `sys` (whole system) |
 | `fpga/gowin/` | Gowin GW2A-LV18PG256 top level, constraints and build script |
+| `scripts/render_boards.py` | Makes the board pictures and 3D models on this page. Run it again after a layout change |
 | `hw/clip/` | Stage 0 clip breakout board: schematic, layout and fabrication files. Not ordered yet |
 | `hw/main/`, `hw/hdmi/` | Revision A main board (6 layers) and HDMI socket board (4 layers): schematic, layout and fabrication files. Not ordered yet |
 
@@ -56,5 +86,6 @@ Copyright (C) 2026 Hugh Frater. GPL version 3, see `LICENSE`: gateware, scripts,
 
 - Some symbols and footprints come from, or are modified from, the KiCad libraries (https://gitlab.com/kicad/libraries),
   CC-BY-SA 4.0 with the KiCad library exception.
+- The pictures and 3D models in `docs/images/` and `docs/models/` include component models from the KiCad 3D library, under the same terms.
 - `docs/refs/` lists manufacturers' documents that are not included and not covered by this licence.
 - Not connected with or endorsed by the makers of the Amiga, or of any product named here.
