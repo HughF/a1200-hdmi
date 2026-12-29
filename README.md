@@ -23,7 +23,7 @@ Status: design work only. Nothing has been built or run on hardware.
 ## Running the checks
 
 The board scripts need https://github.com/HughF/kicad-scripted-pcb checked out beside this repository, or its `tools` folder in
-`PCBTOOLS`. They use tools that are not in its published version yet.
+`PCBTOOLS`. In a fresh copy, run `make capture` in the board's folder before anything else there.
 
 Simulation needs Icarus Verilog. Run one suite at a time:
 
